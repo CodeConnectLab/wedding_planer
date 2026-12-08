@@ -74,8 +74,8 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
 
           {/* Content */}
           <div className="absolute inset-0 flex items-center">
-            <div className="container-custom pt-24 pb-20">
-              <div className="max-w-3xl text-white">
+            <div className="container-custom w-full 2xl:!max-w-none pt-24 pb-20">
+              <div className="max-w-3xl lg:max-w-[22rem] xl:max-w-[29rem] 2xl:max-w-[36rem] text-white">
                 {/* Eyebrow */}
                 <div
                   className={`flex items-center gap-3 mb-6 transition-all duration-700 ${idx === current ? 'opacity-100 translate-y-0 delay-200' : 'opacity-0 translate-y-8'}`}
@@ -86,7 +86,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
 
                 {/* Headline */}
                 <HeadingTag
-                  className={`hero-title font-cormorant text-white text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-[300] italic leading-[1.05] mb-6 transition-all duration-700 ${idx === current ? 'opacity-100 translate-y-0 delay-300' : 'opacity-0 translate-y-10'}`}
+                  className={`hero-title font-cormorant text-white text-5xl sm:text-6xl lg:text-5xl xl:text-[4.25rem] 2xl:text-[5.25rem] font-[300] italic leading-[1.05] mb-6 transition-all duration-700 ${idx === current ? 'opacity-100 translate-y-0 delay-300' : 'opacity-0 translate-y-10'}`}
                 >
                   {slide.title}
                 </HeadingTag>
@@ -100,7 +100,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
 
                 {/* CTAs */}
                 <div
-                  className={`flex flex-col sm:flex-row gap-4 transition-all duration-700 ${idx === current ? 'opacity-100 translate-y-0 delay-700' : 'opacity-0 translate-y-8'}`}
+                  className={`flex flex-col sm:flex-row sm:w-max lg:flex-col xl:flex-row gap-4 sm:whitespace-nowrap transition-all duration-700 ${idx === current ? 'opacity-100 translate-y-0 delay-700' : 'opacity-0 translate-y-8'}`}
                 >
                   <Link href={slide.buttonLink || '/contact'} className="btn-gold btn-shimmer relative">
                     <span>{slide.buttonText || 'Plan Your Wedding'}</span>
@@ -148,14 +148,14 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
       <button
         onClick={prev}
         aria-label="Previous slide"
-        className="absolute left-16 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass-dark border border-white/15 text-white flex items-center justify-center hover:border-accent/50 transition-all duration-300 hover:scale-105 hidden lg:flex"
+        className="absolute right-24 bottom-28 z-20 w-12 h-12 rounded-full glass-dark border border-white/15 text-white flex items-center justify-center hover:border-accent/50 transition-all duration-300 hover:scale-105 hidden lg:flex"
       >
         <FaChevronLeft className="text-sm" />
       </button>
       <button
         onClick={next}
         aria-label="Next slide"
-        className="absolute right-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass-dark border border-white/15 text-white flex items-center justify-center hover:border-accent/50 transition-all duration-300 hover:scale-105 hidden lg:flex"
+        className="absolute right-8 bottom-28 z-20 w-12 h-12 rounded-full glass-dark border border-white/15 text-white flex items-center justify-center hover:border-accent/50 transition-all duration-300 hover:scale-105 hidden lg:flex"
       >
         <FaChevronRight className="text-sm" />
       </button>

@@ -84,7 +84,7 @@ export default function Navbar() {
           <div className="flex justify-between items-center h-20 sm:h-24">
             {/* Logo */}
             <Link href="/" className="flex items-center flex-shrink-0">
-              <div className="relative w-48 h-16 sm:w-60 sm:h-[76px] xl:w-56 2xl:w-60">
+              <div className="relative w-48 h-16 sm:w-60 sm:h-[76px] xl:w-56">
                 <Image
                   src={isBrandLogo && !solid ? BRAND_LOGO_LIGHT : settings.logo}
                   alt={settings.companyName}
@@ -99,7 +99,7 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden xl:flex items-center gap-6 2xl:gap-8">
+            <div className="hidden xl:flex items-center gap-6">
               <Link href="/" className={navLinkClass}>Home</Link>
               <Link href="/about" className={navLinkClass}>About</Link>
 
