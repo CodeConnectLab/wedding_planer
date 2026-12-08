@@ -86,7 +86,7 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-24 bg-ivory min-h-screen">
+      <main className="pt-20 sm:pt-24 bg-ivory min-h-screen">
         {/* ── HERO ─────────────────────────────────────────────── */}
         <section className="py-20 bg-primary text-center">
           <div className="container-custom">

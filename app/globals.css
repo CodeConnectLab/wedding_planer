@@ -692,14 +692,29 @@ h1, h2, h3, h4, h5, h6 {
 /* ─────────────────────────────────────────────
    Mobile Responsive
    ───────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .grid-cols-2 { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
-  .grid-cols-3 { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
-  .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+/* Below desktop, side-sliding animations rise from below instead, so hidden
+   elements never widen the page and cause sideways scrolling. */
+@media (max-width: 1023px) {
+  html [data-aos="fade-left"]:not(.aos-animate),
+  html [data-aos="fade-right"]:not(.aos-animate) {
+    transform: translate3d(0, 40px, 0);
+  }
 }
 
+/* On desktop keep the side slide, but short enough to stay inside the page margin. */
+@media (min-width: 1024px) {
+  html [data-aos="fade-left"]:not(.aos-animate)  { transform: translate3d(24px, 0, 0); }
+  html [data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-24px, 0, 0); }
+}
+
+/* Slider dots stay small; the pseudo-element gives them a bigger tap area. */
+.slider-dot { position: relative; flex-shrink: 0; }
+.slider-dot::after { content: ""; position: absolute; inset: -10px -4px; }
+
 @media (max-width: 640px) {
-  button, .btn-gold, .btn-outline-gold, a[role="button"] {
+  .hero-title { font-size: 2.5rem !important; }
+
+  button:not(.slider-dot), .btn-gold, .btn-outline-gold, a[role="button"] {
     min-height: 44px;
     min-width: 44px;
   }
@@ -845,3 +860,55 @@ h1, h2, h3, h4, h5, h6 {
   .aspect-landscape { aspect-ratio: 16/9; }
   .aspect-square    { aspect-ratio: 1/1; }
 }
+
+/* ─────────────────────────────────────────────
+   Readability on dark backgrounds
+   ───────────────────────────────────────────── */
+.eyebrow[class*="text-champagne"] { color: var(--color-champagne); }
+.bg-primary .text-warmgray { color: #D3BACB; }
+
+/* Touch screens have no hover, so show hover-only card text by default. */
+@media (hover: none) {
+  .group .group-hover\:opacity-100 { opacity: 1; }
+  .card-gallery .card-gallery-overlay { opacity: 1; }
+}
+
+/* ─────────────────────────────────────────────
+   Photo framing — keep faces in view when cropped
+   ───────────────────────────────────────────── */
+/* Admin uploads: favour the upper part, where faces usually are. */
+:where(img.object-cover) { object-position: 50% 30%; }
+
+/* Curated photos: position set per picture. */
+img[src*="couple-fairy-lights.jpg"] { object-position: 50% 30%; }
+img[src*="couple-celebration.jpg"] { object-position: 50% 28%; }
+img[src*="couple-embrace.jpg"] { object-position: 50% 28%; }
+img[src*="couple-palace-night.jpg"] { object-position: 50% 30%; }
+img[src*="couple-safa.jpg"] { object-position: 50% 20%; }
+img[src*="couple-woods.jpg"] { object-position: 50% 40%; }
+img[src*="couple-river.jpg"] { object-position: 50% 40%; }
+img[src*="couple-sikh.jpg"] { object-position: 50% 0%; }
+img[src*="couple-traditional.jpg"] { object-position: 50% 34%; }
+img[src*="couple-newlywed.jpg"] { object-position: 50% 0%; }
+img[src*="couple-canopy.jpg"] { object-position: 50% 0%; }
+img[src*="couple-sherwani.jpg"] { object-position: 50% 0%; }
+img[src*="couple-night.jpg"] { object-position: 50% 26%; }
+img[src*="couple-decor-seated.jpg"] { object-position: 50% 40%; }
+img[src*="couple-stage.jpg"] { object-position: 50% 20%; }
+img[src*="couple-varmala.jpg"] { object-position: 50% 94%; }
+img[src*="bride-portrait.jpg"] { object-position: 50% 10%; }
+img[src*="bride-lehenga.jpg"] { object-position: 50% 0%; }
+img[src*="bride-smile.jpg"] { object-position: 50% 26%; }
+img[src*="bride-red.jpg"] { object-position: 50% 20%; }
+img[src*="bride-veil.jpg"] { object-position: 50% 24%; }
+img[src*="bride-golden.jpg"] { object-position: 50% 0%; }
+img[src*="bride-south.jpg"] { object-position: 50% 0%; }
+img[src*="groom-sherwani.jpg"] { object-position: 50% 14%; }
+img[src*="baraat-dance.jpg"] { object-position: 50% 0%; }
+img[src*="baraat-carriage.jpg"] { object-position: 50% 44%; }
+img[src*="baraat-horse.jpg"] { object-position: 50% 20%; }
+img[src*="punjabi-groomsmen.jpg"] { object-position: 50% 0%; }
+img[src*="haldi-ceremony.jpg"] { object-position: 50% 40%; }
+img[src*="haldi-bride.jpg"] { object-position: 50% 32%; }
+img[src*="sangeet-ladies.jpg"] { object-position: 50% 38%; }
+img[src*="hero-palace-couple.jpg"] { object-position: 50% 74%; }

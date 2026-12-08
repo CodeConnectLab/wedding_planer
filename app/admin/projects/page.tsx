@@ -74,79 +74,81 @@ export default function AdminProjectsPage() {
           <p>Loading...</p>
         ) : (
           <div className="bg-white rounded-lg shadow overflow-hidden">
-            <table className="w-full">
-              <thead className="bg-gray-50">
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                    Image
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                    Wedding / Couple
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                    Category
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                    Venue
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                {projects.map((project: any) => (
-                  <tr key={project._id}>
-                    <td className="px-6 py-4">
-                      {project.images && project.images.length > 0 ? (
-                        <div className="relative w-16 h-16">
-                          <Image
-                            src={project.images[0]}
-                            alt={project.title}
-                            fill
-                            className="object-cover rounded"
-                            unoptimized
-                          />
-                        </div>
-                      ) : (
-                        <div className="w-16 h-16 bg-gray-200 rounded flex items-center justify-center">
-                          <span className="text-gray-400 text-xs">No Image</span>
-                        </div>
-                      )}
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="font-medium text-gray-900">{project.title}</div>
-                      {(project.brideName || project.groomName) && (
-                        <div className="text-xs text-gray-500 mt-0.5">
-                          {[project.brideName, project.groomName].filter(Boolean).join(' & ')}
-                        </div>
-                      )}
-                      {project.isFeatured && (
-                        <span className="text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full mt-1 inline-block">Featured</span>
-                      )}
-                    </td>
-                    <td className="px-6 py-4">{project.category?.name}</td>
-                    <td className="px-6 py-4 text-sm text-gray-500">{project.venue || '—'}</td>
-                    <td className="px-6 py-4">
-                      <div className="flex space-x-2">
-                        <Link
-                          href={`/admin/projects/${project._id}`}
-                          className="text-blue-600 hover:text-blue-800"
-                        >
-                          <FaEdit />
-                        </Link>
-                        <button
-                          onClick={() => handleDelete(project._id)}
-                          className="text-red-600 hover:text-red-800"
-                        >
-                          <FaTrash />
-                        </button>
-                      </div>
-                    </td>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Image
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Wedding / Couple
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Category
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Venue
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Actions
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-gray-200">
+                  {projects.map((project: any) => (
+                    <tr key={project._id}>
+                      <td className="px-6 py-4">
+                        {project.images && project.images.length > 0 ? (
+                          <div className="relative w-16 h-16">
+                            <Image
+                              src={project.images[0]}
+                              alt={project.title}
+                              fill
+                              className="object-cover rounded"
+                              unoptimized
+                            />
+                          </div>
+                        ) : (
+                          <div className="w-16 h-16 bg-gray-200 rounded flex items-center justify-center">
+                            <span className="text-gray-400 text-xs">No Image</span>
+                          </div>
+                        )}
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="font-medium text-gray-900">{project.title}</div>
+                        {(project.brideName || project.groomName) && (
+                          <div className="text-xs text-gray-500 mt-0.5">
+                            {[project.brideName, project.groomName].filter(Boolean).join(' & ')}
+                          </div>
+                        )}
+                        {project.isFeatured && (
+                          <span className="text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full mt-1 inline-block">Featured</span>
+                        )}
+                      </td>
+                      <td className="px-6 py-4">{project.category?.name}</td>
+                      <td className="px-6 py-4 text-sm text-gray-500">{project.venue || '—'}</td>
+                      <td className="px-6 py-4">
+                        <div className="flex space-x-2">
+                          <Link
+                            href={`/admin/projects/${project._id}`}
+                            className="text-blue-600 hover:text-blue-800"
+                          >
+                            <FaEdit />
+                          </Link>
+                          <button
+                            onClick={() => handleDelete(project._id)}
+                            className="text-red-600 hover:text-red-800"
+                          >
+                            <FaTrash />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
       </div>

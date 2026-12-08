@@ -152,7 +152,7 @@ export default async function ServicesPage() {
   return (
     <AnimatedPage>
       <Navbar />
-      <main className="pt-24">
+      <main className="pt-20 sm:pt-24">
         {/* ── HERO ─────────────────────────────────────────────── */}
         <section className="relative h-[60vh] min-h-[400px] flex items-center overflow-hidden">
           <div className="absolute inset-0">
@@ -204,7 +204,7 @@ export default async function ServicesPage() {
                     </div>
                     <h3 className="font-cormorant text-3xl font-[600] text-primary mb-4">{service.title}</h3>
                     <p className="font-sans text-warmgray leading-relaxed mb-6">{service.desc}</p>
-                    {service.highlights.length > 0 && <ul className="grid grid-cols-2 gap-2 mb-6">
+                    {service.highlights.length > 0 && <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
                       {service.highlights.map((h) => (
                         <li key={h} className="flex items-center gap-2 font-sans text-sm text-warmgray">
                           <span className="w-1.5 h-1.5 bg-accent rounded-full flex-shrink-0" />

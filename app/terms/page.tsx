@@ -67,7 +67,7 @@ export default function TermsPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-24 bg-ivory min-h-screen">
+      <main className="pt-20 sm:pt-24 bg-ivory min-h-screen">
         {/* Hero */}
         <section className="py-16 bg-primary text-center">
           <div className="container-custom">

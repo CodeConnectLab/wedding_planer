@@ -76,7 +76,7 @@ export default function DestinationWeddingsPage() {
   return (
     <AnimatedPage>
       <Navbar />
-      <main className="pt-24">
+      <main className="pt-20 sm:pt-24">
         {/* ── HERO ─────────────────────────────────────────────── */}
         <section className="relative min-h-[85vh] flex items-center overflow-hidden">
           <div className="absolute inset-0">
@@ -153,7 +153,7 @@ export default function DestinationWeddingsPage() {
                     </div>
 
                     <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <div className="font-sans text-xs text-champagne/60 uppercase tracking-widest mb-1">{dest.country}</div>
+                      <div className="font-sans text-xs text-champagne uppercase tracking-widest mb-1">{dest.country}</div>
                       <h3 className="font-cormorant text-2xl font-[700] text-white mb-2">{dest.city}</h3>
                       <p className="font-sans text-sm text-white/65 leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-400">
                         {dest.desc}

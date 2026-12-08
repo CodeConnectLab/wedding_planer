@@ -213,14 +213,14 @@ export default async function Home() {
                       <Image
                         src={img('bride-lehenga', 700)}
                         alt="Indian bride in a red lehenga"
-                        fill className="object-cover"
+                        fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover"
                       />
                     </div>
                     <div className="relative h-40 rounded-2xl overflow-hidden shadow-premium hover-scale-img">
                       <Image
                         src={img('mehndi-closeup', 700)}
                         alt="Bridal mehndi"
-                        fill className="object-cover"
+                        fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover"
                       />
                     </div>
                   </div>
@@ -229,14 +229,14 @@ export default async function Home() {
                       <Image
                         src={img('decor-chandelier-lawn', 700)}
                         alt="Wedding decor with chandeliers"
-                        fill className="object-cover"
+                        fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover"
                       />
                     </div>
                     <div className="relative h-64 rounded-2xl overflow-hidden shadow-premium hover-scale-img">
                       <Image
                         src={img('couple-fairy-lights', 700)}
                         alt="Bride and groom portrait"
-                        fill className="object-cover"
+                        fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover"
                       />
                     </div>
                   </div>
@@ -455,12 +455,6 @@ export default async function Home() {
 
         {/* ── PROCESS / HOW IT WORKS ───────────────────────────── */}
         <section className="py-section bg-primary relative overflow-hidden">
-          {/* Warm grain overlay */}
-          <div
-            className="absolute inset-0 opacity-5 pointer-events-none"
-            style={{ backgroundImage: 'url("/grain.png")', backgroundRepeat: 'repeat' }}
-          />
-
           <div className="container-custom relative z-10">
             <div className="text-center mb-14" data-aos="fade-up">
               <div className="eyebrow text-champagne/70 mb-3">Our Process</div>

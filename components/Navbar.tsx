@@ -6,19 +6,25 @@ import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { FaBars, FaTimes, FaChevronDown, FaPhone } from 'react-icons/fa';
 import useSiteConfig from '@/components/useSiteConfig';
-import { telHref } from '@/lib/siteDefaults';
+import { telHref, BRAND_LOGO, BRAND_LOGO_LIGHT } from '@/lib/siteDefaults';
+import { GUIDE_LINKS } from '@/lib/guideLinks';
 
 export default function Navbar() {
   const { settings, services } = useSiteConfig();
   const weddingServices = services.filter((s) => s.category === 'wedding');
   const eventServices = services.filter((s) => s.category === 'event');
   const phoneHref = telHref(settings.phone);
+  // The brand logo has its own light version; a custom upload is simply turned white.
+  const isBrandLogo = settings.logo === BRAND_LOGO;
   const [isOpen, setIsOpen]           = useState(false);
   const [isScrolled, setIsScrolled]   = useState(false);
   // Only the homepage has a full-bleed hero behind the navbar; other pages need the solid style.
   const pathname = usePathname();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServices, setMobileServices] = useState(false);
+  const [guidesOpen, setGuidesOpen] = useState(false);
+  const [mobileGuides, setMobileGuides] = useState(false);
+  const guidesRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const timeoutRef  = useRef<NodeJS.Timeout | null>(null);
 
@@ -33,10 +39,19 @@ export default function Navbar() {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setServicesOpen(false);
       }
+      if (guidesRef.current && !guidesRef.current.contains(e.target as Node)) {
+        setGuidesOpen(false);
+      }
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
   }, []);
+
+  // Keep the page behind the open mobile menu from scrolling.
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [isOpen]);
 
   const handleServicesEnter = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -69,13 +84,14 @@ export default function Navbar() {
           <div className="flex justify-between items-center h-20 sm:h-24">
             {/* Logo */}
             <Link href="/" className="flex items-center flex-shrink-0">
-              <div className="relative w-40 sm:w-52 h-14">
+              <div className="relative w-48 h-16 sm:w-60 sm:h-[76px] xl:w-56 2xl:w-60">
                 <Image
-                  src={settings.logo}
+                  src={isBrandLogo && !solid ? BRAND_LOGO_LIGHT : settings.logo}
                   alt={settings.companyName}
                   fill
-                  className={`object-contain object-left transition-all duration-500 ${
-                    solid ? 'brightness-100' : 'brightness-0 invert'
+                  sizes="240px"
+                  className={`object-contain object-left ${
+                    isBrandLogo || solid ? '' : 'brightness-0 invert'
                   }`}
                   priority
                 />
@@ -83,7 +99,7 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-7 xl:gap-8">
+            <div className="hidden xl:flex items-center gap-6 2xl:gap-8">
               <Link href="/" className={navLinkClass}>Home</Link>
               <Link href="/about" className={navLinkClass}>About</Link>
 
@@ -166,13 +182,48 @@ export default function Navbar() {
               </div>
 
               <Link href="/gallery" className={navLinkClass}>Gallery</Link>
+
+              {/* Guides Dropdown */}
+              <div
+                ref={guidesRef}
+                className="relative"
+                onMouseEnter={() => setGuidesOpen(true)}
+                onMouseLeave={() => setGuidesOpen(false)}
+              >
+                <button
+                  className={`${navLinkClass} flex items-center gap-1.5 bg-transparent border-0 cursor-pointer`}
+                  onClick={() => setGuidesOpen(true)}
+                  aria-expanded={guidesOpen}
+                >
+                  Guides
+                  <FaChevronDown className={`text-xs transition-transform duration-300 ${guidesOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {guidesOpen && (
+                  // pt-4 (not a margin) keeps the pointer inside while moving to the menu
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-[360px]">
+                    <div className="bg-ivory rounded-2xl p-3 shadow-premium-lg border border-champagne/50">
+                      {GUIDE_LINKS.map((g) => (
+                        <Link
+                          key={g.slug}
+                          href={`/${g.slug}`}
+                          className="block py-2 px-3 rounded-lg font-sans text-sm text-primary hover:text-accent hover:bg-blush/60 transition-colors"
+                          onClick={() => setGuidesOpen(false)}
+                        >
+                          {g.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <Link href="/blogs" className={navLinkClass}>Blog</Link>
               <Link href="/faqs" className={navLinkClass}>FAQs</Link>
 
               {/* Phone + CTA */}
               <a
                 href={phoneHref}
-                className={`flex items-center gap-1.5 text-sm font-[500] transition-colors duration-300 ${
+                className={`flex items-center gap-1.5 whitespace-nowrap text-sm font-[500] transition-colors duration-300 ${
                   solid ? 'text-accent' : 'text-champagne'
                 }`}
               >
@@ -182,7 +233,7 @@ export default function Navbar() {
 
               <Link
                 href="/contact"
-                className={`btn-gold text-xs py-2.5 px-6 ${!solid ? 'brightness-110' : ''}`}
+                className={`btn-gold whitespace-nowrap text-xs py-2.5 px-6 ${!solid ? 'brightness-110' : ''}`}
               >
                 <span>Plan Your Wedding</span>
               </Link>
@@ -190,7 +241,7 @@ export default function Navbar() {
 
             {/* Mobile Menu Button */}
             <button
-              className={`lg:hidden text-2xl transition-all duration-300 p-2 rounded-xl ${
+              className={`xl:hidden text-2xl transition-all duration-300 p-2 rounded-xl ${
                 solid
                   ? 'text-primary'
                   : 'text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]'
@@ -207,26 +258,27 @@ export default function Navbar() {
       {/* Mobile Menu Overlay */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-[190] bg-primary/60 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-[205] bg-primary/60 backdrop-blur-sm xl:hidden"
           onClick={() => setIsOpen(false)}
         />
       )}
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`fixed top-0 right-0 h-full w-80 z-[195] bg-ivory shadow-premium-lg transform transition-transform duration-500 ${
+        className={`fixed top-0 right-0 h-full w-[85vw] max-w-80 z-[210] bg-ivory shadow-premium-lg transform transition-transform duration-500 ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
-        } lg:hidden overflow-y-auto`}
+        } xl:hidden overflow-y-auto`}
       >
         <div className="p-6 pt-6">
-          {/* Close button — sits below the fixed navbar (h-20 = 80px) */}
-          <div className="flex justify-between items-center mb-6 mt-20">
-            <div className="relative w-40 h-12">
-              <Image src={settings.logo} alt={settings.companyName} fill className="object-contain object-left" />
+          {/* Logo + close button */}
+          <div className="flex justify-between items-center gap-3 mb-6">
+            <div className="relative w-48 h-16 min-w-0">
+              <Image src={settings.logo} alt={settings.companyName} fill sizes="192px" className="object-contain object-left" />
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-primary"
+              aria-label="Close menu"
+              className="w-11 h-11 flex-shrink-0 rounded-full bg-blush flex items-center justify-center text-primary"
             >
               <FaTimes />
             </button>
@@ -271,6 +323,30 @@ export default function Navbar() {
                   >
                     <span>{s.icon}</span>
                     <span className="font-sans">{s.title}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+            {/* Guides accordion */}
+            <button
+              className="w-full flex items-center justify-between py-3 px-4 text-primary hover:text-accent hover:bg-blush/40 font-sans font-[500] rounded-xl transition-all duration-200"
+              onClick={() => setMobileGuides(!mobileGuides)}
+              aria-expanded={mobileGuides}
+            >
+              <span>Guides</span>
+              <FaChevronDown className={`text-xs transition-transform duration-300 ${mobileGuides ? 'rotate-180' : ''}`} />
+            </button>
+
+            {mobileGuides && (
+              <div className="ml-4 space-y-1 border-l-2 border-champagne/50 pl-4">
+                {GUIDE_LINKS.map((g) => (
+                  <Link
+                    key={g.slug}
+                    href={`/${g.slug}`}
+                    className="block py-2 px-3 text-sm text-warmgray hover:text-accent rounded-lg transition-colors font-sans"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {g.label}
                   </Link>
                 ))}
               </div>

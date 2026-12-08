@@ -12,7 +12,7 @@ export default function VideosPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-24">
+      <main className="pt-20 sm:pt-24">
         {/* Hero Section */}
         <section className="bg-primary text-white py-20">
           <div className="container-custom text-center">

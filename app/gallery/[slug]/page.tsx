@@ -76,7 +76,7 @@ export default async function GalleryDetailPage({ params }: { params: { slug: st
   return (
     <>
       <Navbar />
-      <main className="pt-24 bg-ivory min-h-screen">
+      <main className="pt-20 sm:pt-24 bg-ivory min-h-screen">
         {/* ── HERO IMAGE ───────────────────────────────────── */}
         {wedding.images?.[0] && (
           <div className="relative h-[70vh] overflow-hidden">
@@ -89,7 +89,7 @@ export default async function GalleryDetailPage({ params }: { params: { slug: st
               priority
             />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-16">
+            <div className="absolute bottom-0 left-0 right-0 py-8 sm:p-16">
               <div className="container-custom">
                 <div className="eyebrow text-champagne/80 mb-3">{categoryName}</div>
                 <h1 className="font-cormorant text-5xl sm:text-6xl lg:text-7xl font-[300] italic text-white leading-tight">

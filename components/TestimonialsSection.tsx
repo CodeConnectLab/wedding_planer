@@ -148,7 +148,7 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
                 key={i}
                 onClick={() => setCurrent(i)}
                 aria-label={`Testimonial ${i + 1}`}
-                className={`rounded-full transition-all duration-400 ${i === current ? 'w-7 h-2 bg-accent' : 'w-2 h-2 bg-champagne hover:bg-accent/50'}`}
+                className={`slider-dot rounded-full transition-all duration-400 ${i === current ? 'w-7 h-2 bg-accent' : 'w-2 h-2 bg-champagne hover:bg-accent/50'}`}
               />
             ))}
           </div>

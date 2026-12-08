@@ -70,7 +70,7 @@ export default function FAQsPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-24 bg-ivory min-h-screen">
+      <main className="pt-20 sm:pt-24 bg-ivory min-h-screen">
         {/* ── HERO ─────────────────────────────────────────────── */}
         <section className="py-20 bg-primary text-center">
           <div className="container-custom">
@@ -122,7 +122,7 @@ export default function FAQsPage() {
                       onClick={() => setOpen(open === faq._id ? null : faq._id)}
                       className="w-full flex items-start justify-between gap-4 py-6 text-left group"
                     >
-                      <div className="flex items-start gap-4 flex-1">
+                      <div className="flex flex-col sm:flex-row items-start gap-2 sm:gap-4 flex-1 min-w-0">
                         {faq.category && (
                           <span className={`font-sans text-xs font-[600] uppercase tracking-wider px-3 py-1 rounded-full flex-shrink-0 mt-0.5 ${categoryColors[faq.category] || 'bg-blush text-accent'}`}>
                             {faq.category}

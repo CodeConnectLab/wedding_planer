@@ -24,7 +24,7 @@ export default function AboutPage() {
   return (
     <AnimatedPage>
       <Navbar />
-      <main className="pt-24">
+      <main className="pt-20 sm:pt-24">
         {/* ── HERO ─────────────────────────────────────────────── */}
         <section className="relative h-[70vh] min-h-[500px] flex items-center overflow-hidden">
           <div className="absolute inset-0">
@@ -125,7 +125,7 @@ export default function AboutPage() {
         {/* ── STATS BANNER ─────────────────────────────────────── */}
         <section className="py-16 bg-primary">
           <div className="container-custom">
-            <div className="grid grid-cols-3 gap-6 text-center">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
               {[
                 { num: '500+', label: 'Weddings Completed' },
                 { num: '19+', label: 'Years of Experience' },

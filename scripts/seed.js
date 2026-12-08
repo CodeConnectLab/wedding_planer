@@ -481,10 +481,10 @@ async function main() {
       companyName: 'WAH Momentz',
       companyDescription:
         "India's premier luxury wedding planning studio. We craft bespoke celebrations that honour your love story — from intimate ceremonies to grand royal weddings.",
-      logo: '/logo.svg',
+      logo: '/logo-wah.png',
       phone: '+91 98911 06761',
       email: 'wahmomentz@gmail.com',
-      address: 'H5-16, Sector 11, Rohini\nNew Delhi — 110085',
+      address: 'H5, Sector 11, Rohini\nNew Delhi — 110085',
       facebookUrl: 'https://facebook.com/wahmomentz',
       instagramUrl: 'https://instagram.com/wahmomentz',
       linkedinUrl: '',
@@ -499,7 +499,7 @@ async function main() {
   } else {
     const fix = {};
     if (/urban design/i.test(settings.copyrightText || '')) fix.copyrightText = 'WAH Momentz. All Rights Reserved.';
-    if (settings.address === 'Delhi NCR, India') fix.address = 'H5-16, Sector 11, Rohini\nNew Delhi — 110085';
+    if (settings.address === 'Delhi NCR, India') fix.address = 'H5, Sector 11, Rohini\nNew Delhi — 110085';
     if (/^https?:\/\/(www\.)?instagram\.com\/?$/.test(settings.instagramUrl || '')) fix.instagramUrl = 'https://instagram.com/wahmomentz';
     if (/^https?:\/\/(www\.)?facebook\.com\/?$/.test(settings.facebookUrl || '')) fix.facebookUrl = 'https://facebook.com/wahmomentz';
     if (/^https?:\/\/(www\.)?linkedin\.com\/?$/.test(settings.linkedinUrl || '')) fix.linkedinUrl = '';

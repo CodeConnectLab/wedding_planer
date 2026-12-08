@@ -67,10 +67,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Mobile Header */}
       <div className="lg:hidden fixed top-0 left-0 right-0 bg-white shadow-md z-50 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center space-x-3">
-          <div className="relative w-8 h-8">
+          <div className="relative w-28 h-9">
             <Image
-              src="/logo.svg"
-              alt="Admin"
+              src="/logo-wah.png"
+              alt="WAH Momentz"
               fill
               className="object-contain"
             />
@@ -99,19 +99,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
       `}>
         <div className="p-6 border-b border-gray-700 mt-16 lg:mt-0">
-          <div className="flex items-center space-x-3">
-            <div className="relative w-10 h-10">
+          <div>
+            <div className="relative w-full h-14 mb-2">
               <Image
-                src="/logo.svg"
-                alt="Admin"
+                src="/logo-wah-light.png"
+                alt="WAH Momentz"
                 fill
-                className="object-contain brightness-0 invert"
+                className="object-contain object-left"
               />
             </div>
-            <div>
-              <h1 className="text-xl font-bold text-white">Admin Panel</h1>
-              <p className="text-xs text-gray-400">WAH Momentz</p>
-            </div>
+            <h1 className="text-xl font-bold text-white">Admin Panel</h1>
           </div>
         </div>
         <nav className="mt-6 pb-20 overflow-y-auto">
@@ -150,7 +147,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 bg-gray-50 lg:ml-0">
+      <main className="flex-1 min-w-0 bg-gray-50 lg:ml-0">
         <div className="p-4 lg:p-8 pt-20 lg:pt-8">
           {children}
         </div>

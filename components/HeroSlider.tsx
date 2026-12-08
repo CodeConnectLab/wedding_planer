@@ -42,7 +42,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
 
   return (
     <div
-      className="relative min-h-screen w-full overflow-hidden"
+      className="relative min-h-[max(100vh,48rem)] sm:min-h-[max(100vh,44rem)] w-full overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -86,7 +86,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
 
                 {/* Headline */}
                 <HeadingTag
-                  className={`font-cormorant text-white text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-[300] italic leading-[1.05] mb-6 transition-all duration-700 ${idx === current ? 'opacity-100 translate-y-0 delay-300' : 'opacity-0 translate-y-10'}`}
+                  className={`hero-title font-cormorant text-white text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-[300] italic leading-[1.05] mb-6 transition-all duration-700 ${idx === current ? 'opacity-100 translate-y-0 delay-300' : 'opacity-0 translate-y-10'}`}
                 >
                   {slide.title}
                 </HeadingTag>
@@ -135,7 +135,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
             key={idx}
             onClick={() => goTo(idx)}
             aria-label={`Slide ${idx + 1}`}
-            className={`rounded-full transition-all duration-400 ${
+            className={`slider-dot rounded-full transition-all duration-400 ${
               idx === current
                 ? 'w-2.5 h-8 bg-accent'
                 : 'w-2.5 h-2.5 bg-white/35 hover:bg-white/60'
@@ -167,7 +167,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
             key={idx}
             onClick={() => goTo(idx)}
             aria-label={`Slide ${idx + 1}`}
-            className={`rounded-full transition-all duration-400 ${
+            className={`slider-dot rounded-full transition-all duration-400 ${
               idx === current ? 'w-7 h-2 bg-accent' : 'w-2 h-2 bg-white/40'
             }`}
           />

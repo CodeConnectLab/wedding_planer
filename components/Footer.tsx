@@ -7,7 +7,7 @@ import {
   FaPhone, FaEnvelope, FaMapMarkerAlt, FaWhatsapp,
 } from 'react-icons/fa';
 import useSiteConfig from '@/components/useSiteConfig';
-import { telHref, whatsappHref } from '@/lib/siteDefaults';
+import { telHref, whatsappHref, BRAND_LOGO, BRAND_LOGO_LIGHT } from '@/lib/siteDefaults';
 
 const quickLinks = [
   { label: 'Home', href: '/' },
@@ -52,12 +52,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
           {/* Brand Column — 2 of 5 */}
           <div className="lg:col-span-2">
-            <div className="relative w-44 h-16 mb-6">
+            <div className="relative w-64 max-w-full h-20 mb-6">
               <Image
-                src={settings.logo}
+                src={settings.logo === BRAND_LOGO ? BRAND_LOGO_LIGHT : settings.logo}
                 alt={settings.companyName}
                 fill
-                className="object-contain"
+                sizes="256px"
+                className="object-contain object-left"
               />
             </div>
             <p className="text-warmgray text-sm leading-relaxed mb-6 max-w-xs">
@@ -201,7 +202,7 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-white/8">
-        <div className="container-custom py-6">
+        <div className="container-custom pt-6 pb-24 lg:pb-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-warmgray">
             <p>
               Copyright © {new Date().getFullYear()} {settings.copyrightText}

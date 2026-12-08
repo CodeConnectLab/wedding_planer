@@ -3,6 +3,7 @@ import dbConnect from '@/lib/mongodb';
 import Project from '@/models/Project';
 import Blog from '@/models/Blog';
 import Service from '@/models/Service';
+import { GUIDE_LINKS } from '@/lib/guideLinks';
 
 export const revalidate = 3600;
 
@@ -53,6 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/privacy-policy`, priority: 0.3, changeFrequency: 'yearly' as const },
     { url: `${baseUrl}/terms`, priority: 0.3, changeFrequency: 'yearly' as const },
     { url: `${baseUrl}/videos`, priority: 0.5, changeFrequency: 'monthly' as const },
+    ...GUIDE_LINKS.map((g) => ({ url: `${baseUrl}/${g.slug}`, priority: 0.8, changeFrequency: 'monthly' as const })),
   ];
 
   const serviceUrls = (services as any[])

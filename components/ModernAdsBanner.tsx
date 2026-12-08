@@ -102,7 +102,7 @@ export default function ModernAdsBanner() {
                     key={a._id}
                     onClick={() => setCurrent(i)}
                     aria-label={`Offer ${i + 1}`}
-                    className={`h-1.5 rounded-full transition-all ${i === current ? 'w-5 bg-accent' : 'w-1.5 bg-champagne'}`}
+                    className={`slider-dot h-1.5 rounded-full transition-all ${i === current ? 'w-5 bg-accent' : 'w-1.5 bg-champagne'}`}
                   />
                 ))}
               </div>

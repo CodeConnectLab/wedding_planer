@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-ivory flex flex-col items-center justify-center text-center px-6 pt-24 pb-20">
+      <main className="min-h-screen bg-ivory flex flex-col items-center justify-center text-center px-6 pt-20 sm:pt-24 pb-20">
         {/* Decorative rings */}
         <div className="relative mb-12">
           <div className="w-48 h-48 rounded-full border border-champagne/30 flex items-center justify-center">

@@ -32,14 +32,18 @@ export interface NavService {
   category: 'wedding' | 'event';
 }
 
+export const BRAND_LOGO = '/logo-wah.png';
+/** White-lettered version for dark backgrounds and photos. */
+export const BRAND_LOGO_LIGHT = '/logo-wah-light.png';
+
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   companyName: 'WAH Momentz',
   companyDescription:
     "India's premier luxury wedding planning studio. We craft bespoke celebrations that honour your love story — from intimate ceremonies to grand royal weddings.",
-  logo: '/logo.svg',
+  logo: BRAND_LOGO,
   phone: '+91 98911 06761',
   email: 'wahmomentz@gmail.com',
-  address: 'H5-16, Sector 11, Rohini\nNew Delhi — 110085',
+  address: 'H5, Sector 11, Rohini\nNew Delhi — 110085',
   facebookUrl: 'https://facebook.com/wahmomentz',
   instagramUrl: 'https://instagram.com/wahmomentz',
   linkedinUrl: '',
@@ -118,6 +122,9 @@ export function mergeSiteSettings(stored: Partial<SiteSettings> | null | undefin
   for (const key of ['facebookUrl', 'instagramUrl', 'linkedinUrl', 'youtubeUrl', 'pinterestUrl'] as const) {
     if (stored[key] !== undefined) s[key] = stored[key] || '';
   }
-  if (s.logo === '/logo.png') s.logo = '/logo.svg';
+  // Older databases still store the previous default logo paths.
+  if (s.logo === '/logo.png' || s.logo === '/logo.svg') s.logo = BRAND_LOGO;
+  // Previous office number still stored in older databases.
+  s.address = s.address.replace('H5-16,', 'H5,');
   return s;
 }

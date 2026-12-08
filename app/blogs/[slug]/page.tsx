@@ -96,7 +96,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
   return (
     <>
       <Navbar />
-      <main className="pt-24 bg-ivory">
+      <main className="pt-20 sm:pt-24 bg-ivory">
         {/* Breadcrumb */}
         <section className="bg-secondary py-4">
           <div className="container-custom">

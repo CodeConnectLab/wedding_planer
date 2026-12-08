@@ -28,7 +28,7 @@ export async function GET() {
       footerSettings.whatsappNumber = '919891106761'; changed = true;
     }
     if (footerSettings.address && footerSettings.address.includes('South Delhi')) {
-      footerSettings.address = 'H5-16, Sector 11, Rohini\nNew Delhi — 110085'; changed = true;
+      footerSettings.address = 'H5, Sector 11, Rohini\nNew Delhi — 110085'; changed = true;
     }
     if (!footerSettings.weddingLinks || footerSettings.weddingLinks.length === 0) {
       footerSettings.weddingLinks = [

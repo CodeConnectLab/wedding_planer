@@ -582,7 +582,7 @@ export default async function ServicePage({ params }: { params: { slug: string }
   return (
     <>
       <Navbar />
-      <main className="pt-24 bg-ivory min-h-screen">
+      <main className="pt-20 sm:pt-24 bg-ivory min-h-screen">
         {/* ── HERO ─────────────────────────────────────────── */}
         <section className="relative min-h-[70vh] flex items-end overflow-hidden">
           <div

@@ -12,7 +12,7 @@ const FooterSettingsSchema = new mongoose.Schema({
     required: true,
     default: "India's premier luxury wedding planning studio. We craft bespoke celebrations that honour your love story — from intimate ceremonies to grand royal weddings.",
   },
-  logo: { type: String, default: '/logo.svg' },
+  logo: { type: String, default: '/logo-wah.png' },
   phone: { type: String, required: true, default: '+91 97111 48175' },
   email: { type: String, required: true, default: 'hello@wahmomentz.com' },
   address: { type: String, required: true, default: 'Delhi NCR, India' },
