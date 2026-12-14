@@ -34,7 +34,8 @@ export interface NavService {
 
 export const BRAND_LOGO = '/logo-wah.png';
 /** White-lettered version for dark backgrounds and photos. */
-export const BRAND_LOGO_LIGHT = '/logo-wah-light.png';
+// export const BRAND_LOGO_LIGHT = '/logo-wah-light.png';
+export const BRAND_LOGO_LIGHT = '/logo-wah.png';
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   companyName: 'WAH Momentz',
