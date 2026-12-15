@@ -42,7 +42,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
 
   return (
     <div
-      className="relative min-h-[max(100vh,48rem)] sm:min-h-[max(100vh,44rem)] w-full overflow-hidden"
+      className="relative mt-20 sm:mt-24 min-h-[max(calc(100svh-5rem),44rem)] sm:min-h-[max(calc(100svh-6rem),40rem)] w-full overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -70,11 +70,11 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
 
           {/* Gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/50 to-primary/15" />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/25 to-transparent sm:from-primary/50 sm:via-transparent" />
 
           {/* Content */}
-          <div className="absolute inset-0 flex items-center">
-            <div className="container-custom w-full 2xl:!max-w-none pt-24 pb-20">
+          <div className="absolute inset-0 flex items-end sm:items-center">
+            <div className="container-custom w-full 2xl:!max-w-none pt-10 pb-16 sm:pb-20">
               <div className="max-w-3xl lg:max-w-[22rem] xl:max-w-[29rem] 2xl:max-w-[36rem] text-white">
                 {/* Eyebrow */}
                 <div
@@ -93,7 +93,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
 
                 {/* Subtitle */}
                 <p
-                  className={`font-sans text-lg text-white/75 max-w-xl leading-relaxed mb-10 transition-all duration-700 ${idx === current ? 'opacity-100 translate-y-0 delay-500' : 'opacity-0 translate-y-8'}`}
+                  className={`font-sans text-base sm:text-lg text-white/80 max-w-xl leading-relaxed mb-6 sm:mb-10 transition-all duration-700 ${idx === current ? 'opacity-100 translate-y-0 delay-500' : 'opacity-0 translate-y-8'}`}
                 >
                   {slide.subtitle}
                 </p>
@@ -112,7 +112,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
 
                 {/* Quick stats */}
                 <div
-                  className={`flex flex-wrap gap-8 mt-14 transition-all duration-700 ${idx === current ? 'opacity-100 translate-y-0 delay-[900ms]' : 'opacity-0 translate-y-8'}`}
+                  className={`hidden sm:flex flex-wrap gap-8 mt-14 transition-all duration-700 ${idx === current ? 'opacity-100 translate-y-0 delay-[900ms]' : 'opacity-0 translate-y-8'}`}
                 >
                   {[['500+', 'Weddings'], ['18+', 'Years'], ['25+', 'Cities']].map(([num, label]) => (
                     <div key={label}>

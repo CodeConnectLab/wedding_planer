@@ -3,10 +3,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
-import { usePathname } from 'next/navigation';
 import { FaBars, FaTimes, FaChevronDown, FaPhone } from 'react-icons/fa';
 import useSiteConfig from '@/components/useSiteConfig';
-import { telHref, BRAND_LOGO, BRAND_LOGO_LIGHT } from '@/lib/siteDefaults';
+import { telHref } from '@/lib/siteDefaults';
 import { GUIDE_LINKS } from '@/lib/guideLinks';
 
 export default function Navbar() {
@@ -14,12 +13,7 @@ export default function Navbar() {
   const weddingServices = services.filter((s) => s.category === 'wedding');
   const eventServices = services.filter((s) => s.category === 'event');
   const phoneHref = telHref(settings.phone);
-  // The brand logo has its own light version; a custom upload is simply turned white.
-  const isBrandLogo = settings.logo === BRAND_LOGO;
   const [isOpen, setIsOpen]           = useState(false);
-  const [isScrolled, setIsScrolled]   = useState(false);
-  // Only the homepage has a full-bleed hero behind the navbar; other pages need the solid style.
-  const pathname = usePathname();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServices, setMobileServices] = useState(false);
   const [guidesOpen, setGuidesOpen] = useState(false);
@@ -27,12 +21,6 @@ export default function Navbar() {
   const guidesRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const timeoutRef  = useRef<NodeJS.Timeout | null>(null);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 60);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -62,7 +50,8 @@ export default function Navbar() {
     timeoutRef.current = setTimeout(() => setServicesOpen(false), 180);
   };
 
-  const solid = isScrolled || pathname !== '/';
+  // The navbar is always solid white (it sits above the page, never over the hero photo).
+  const solid = true;
 
   const navLinkClass = `
     relative font-sans text-sm font-[500] tracking-wide transition-colors duration-300
@@ -76,7 +65,7 @@ export default function Navbar() {
       <nav
         className={`fixed top-0 left-0 w-full z-[200] transition-all duration-500 ${
           solid
-            ? 'bg-ivory/95 backdrop-blur-sm shadow-premium border-b border-champagne/30'
+            ? 'bg-white shadow-premium border-b border-champagne/30'
             : 'bg-transparent'
         }`}
       >
@@ -86,13 +75,11 @@ export default function Navbar() {
             <Link href="/" className="flex items-center flex-shrink-0">
               <div className="relative w-48 h-16 sm:w-60 sm:h-[76px] xl:w-56">
                 <Image
-                  src={isBrandLogo && !solid ? BRAND_LOGO_LIGHT : settings.logo}
+                  src={settings.logo}
                   alt={settings.companyName}
                   fill
                   sizes="240px"
-                  className={`object-contain object-left ${
-                    isBrandLogo || solid ? '' : 'brightness-0 invert'
-                  }`}
+                  className="object-contain object-left"
                   priority
                 />
               </div>
